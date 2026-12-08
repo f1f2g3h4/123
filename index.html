@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#020202">
+  <title>Cuphead — Standalone Offline Edition</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #020202;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: "Trebuchet MS", "Arial Black", Impact, sans-serif;
+    }
+    #cuphead-app {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #020202;
+    }
+  </style>
+</head>
+<body>
+  <div id="cuphead-app"></div>
+  <script src="./cuphead.offline.js?v=mxcgmsqm"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
+    }
+  </script>
+</body>
+</html>
